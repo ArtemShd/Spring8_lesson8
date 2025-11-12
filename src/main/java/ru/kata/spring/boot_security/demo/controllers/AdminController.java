@@ -19,17 +19,25 @@ public class AdminController {
         this.roleService = roleService;
     }
 
+    @GetMapping("/new")
+    public String showNewForm(Model model) {
+        model.addAttribute("user", new User());
+        model.addAttribute("roles", roleService.getAllRoles());
+        return "user-form";
+    }
+
+    @GetMapping("/edit/{id}")
+    public String showEditForm(@PathVariable Long id, Model model) {
+        model.addAttribute("user", userService.showUserById(id));
+        model.addAttribute("roles", roleService.getAllRoles());
+        return "user-form";
+    }
+
     @GetMapping
     public String showAllUsers(Model model) {
         model.addAttribute("users", userService.getAllUsers());
         model.addAttribute("roles", roleService.getAllRoles());
         return "admin";
-    }
-
-    @PostMapping
-    public String createUser(@ModelAttribute("user") User user) {
-        userService.saveUser(user);
-        return "redirect:/admin";
     }
 
     @PostMapping("/update")
